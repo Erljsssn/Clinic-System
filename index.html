@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenwood School Clinic System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="cross" aria-hidden="true">+</div>
+      <div class="brand-text">
+        <strong>Greenwood Clinic</strong>
+        <span>School Health Office</span>
+      </div>
+    </div>
+    <h1 class="login-title">Sign in to the Clinic System</h1>
+       
+
+    <form id="login-form" novalidate>
+      <div class="field" id="field-username">
+        <label for="l-username">Username<span class="req">*</span></label>
+        <input type="text" id="l-username" name="username" placeholder="Enter username" autocomplete="username">
+        <span class="error-msg" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Enter your username.</span>
+      </div>
+
+      <div class="field" id="field-password">
+        <label for="l-password">Password<span class="req">*</span></label>
+        <div class="password-wrap">
+          <input type="password" id="l-password" name="password" placeholder="Enter password" autocomplete="current-password">
+          <button type="button" class="password-toggle" id="password-toggle" aria-pressed="false" aria-label="Show password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <span class="error-msg" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Enter your password.</span>
+      </div>
+
+      <div class="field">
+        <label for="l-role">Sign in as</label>
+        <select id="l-role" name="role">
+          <option value="nurse">School Nurse</option>
+          <option value="staff">Clinic Staff</option>
+          <option value="admin">Clinic Administrator</option>
+        </select>
+      </div>
+
+      <div class="login-alert" id="login-alert" role="alert" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        <span id="login-alert-text">Incorrect username or password.</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary login-submit" id="login-submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+        Sign In
+      </button>
+    </form>
+
+    
+  </div>
+</div>
+
+<div class="app" id="app-root" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <div class="cross" aria-hidden="true">+</div>
+      <div class="brand-text">
+        <strong>Greenwood Clinic</strong>
+        <span>School Health Office</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="clock" id="clock" aria-live="off"></div>
+      <div class="font-controls" role="group" aria-label="Text size">
+        <button type="button" data-size="0.9" aria-pressed="false" aria-label="Small text size">A<span style="font-size:.7em">–</span></button>
+        <button type="button" data-size="1" aria-pressed="true" aria-label="Default text size">A</button>
+        <button type="button" data-size="1.18" aria-pressed="false" aria-label="Large text size">A<span style="font-size:1.15em">+</span></button>
+      </div>
+      <div class="user-menu">
+        <div class="user-avatar" id="user-avatar" aria-hidden="true">NS</div>
+        <div class="user-info">
+          <strong id="user-name">—</strong>
+          <span id="user-role">—</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm logout-btn" id="logout-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          Log Out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sidebar" aria-label="Main navigation">
+    <span class="nav-label">Clinic</span>
+    <button class="nav-btn" data-view="dashboard" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-btn" data-view="newvisit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      Log a Visit
+    </button>
+    <button class="nav-btn" data-view="records">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M8.5 10h7M8.5 14h7M8.5 18h4"/></svg>
+      Visit Records
+    </button>
+    <button class="nav-btn" data-view="inventory">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8l9-5 9 5-9 5-9-5Z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg>
+      Medical Inventory
+   
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="view active" id="view-dashboard" aria-labelledby="h-dashboard">
+      <div class="view-header">
+        <div>
+          <h1 id="h-dashboard">Today's Overview</h1>
+          <p><strong id="today-date"></strong></p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-primary" data-goto="newvisit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            Log New Visit
+          </button>
+          <button class="btn btn-ghost" data-goto="records">View All Records</button>
+        </div>
+      </div>
+
+      <div class="stat-grid" id="stat-grid" aria-label="Clinic statistics">
+        <!-- stat cards injected by JS -->
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 style="margin:0; font-size:1.15rem;">Recent Visits</h2>
+          <button class="btn btn-ghost btn-sm" data-goto="records">See all &rarr;</button>
+        </div>
+        <div id="recent-visits"></div>
+      </div>
+    </section>
+
+    <!-- ============ NEW VISIT ============ -->
+    <section class="view" id="view-newvisit" aria-labelledby="h-newvisit">
+      <div class="view-header">
+        <div>
+          <h1 id="h-newvisit">Log a Clinic Visit</h1>
+          <p>Fields marked <span class="req" style="color:var(--danger);">*</span> are required. The record is saved to Visit Records once submitted.</p>
+        </div>
+      </div>
+
+      <form class="panel" id="visit-form" novalidate>
+        <div class="form-grid">
+          <div class="field" id="field-name">
+            <label for="f-name">Student full name<span class="req">*</span></label>
+            <input type="text" id="f-name" name="name" placeholder="e.g. Maria Santos" autocomplete="off">
+            <span class="error-msg" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Enter the student's name.</span>
+          </div>
+
+          <div class="field" id="field-grade">
+            <label for="f-grade">Grade level<span class="req">*</span></label>
+            <select id="f-grade" name="grade">
+              <option value="">Select grade</option>
+              <option>Grade 7</option><option>Grade 8</option><option>Grade 9</option>
+              <option>Grade 10</option><option>Grade 11</option><option>Grade 12</option>
+            </select>
+            <span class="error-msg" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Select a grade level.</span>
+          </div>
+
+          <div class="field">
+            <label for="f-section">Section</label>
+            <input type="text" id="f-section" name="section" placeholder="e.g. Narra">
+          </div>
+
+          <div class="field">
+            <label for="f-time">Time in</label>
+            <input type="time" id="f-time" name="time">
+            <span class="hint">Defaults to the current time.</span>
+          </div>
+
+          <div class="field" id="field-reason">
+            <label for="f-reason">Reason for visit<span class="req">*</span></label>
+            <select id="f-reason" name="reason">
+              <option value="">Select a reason</option>
+              <option>Fever</option><option>Headache</option><option>Stomachache</option>
+              <option>Injury / Wound</option><option>Allergic reaction</option>
+              <option>Menstrual cramps</option><option>Dizziness</option><option>Other</option>
+            </select>
+            <span class="error-msg" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Select the reason for this visit.</span>
+          </div>
+
+          <div class="field" id="field-reason-other" style="display:none;">
+            <label for="f-reason-other">Please specify</label>
+            <input type="text" id="f-reason-other" name="reasonOther" placeholder="Describe the concern">
+          </div>
+
+          <div class="field">
+            <label for="f-temp">Temperature (&deg;C)</label>
+            <input type="number" id="f-temp" name="temp" min="30" max="45" step="0.1" placeholder="e.g. 37.5">
+            <span class="hint">Normal range is about 36.1–37.5&deg;C.</span>
+          </div>
+
+          <div class="field" id="field-action">
+            <label for="f-action">Action taken<span class="req">*</span></label>
+            <select id="f-action" name="action">
+              <option value="">Select an action</option>
+              <option value="clinic">Resting in clinic</option>
+              <option value="clinic">Gave first aid / medication</option>
+              <option value="home">Sent home</option>
+              <option value="class">Returned to class</option>
+              <option value="referred">Referred to hospital</option>
+            </select>
+            <span class="error-msg" role="alert"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Select the action taken.</span>
+          </div>
+
+          <div class="field full">
+            <label for="f-notes">Notes</label>
+            <textarea id="f-notes" name="notes" placeholder="Any additional observations, medication given and dosage, guardian contacted, etc."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            Log Visit
+          </button>
+          <button type="button" class="btn btn-ghost" id="clear-form-btn">Clear Form</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ============ RECORDS ============ -->
+    <section class="view" id="view-records" aria-labelledby="h-records">
+      <div class="view-header">
+        <div>
+          <h1 id="h-records">Visit Records</h1>
+          <p>Search, filter, and manage logged clinic visits.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="text" id="search-input" placeholder="Search by student name…" aria-label="Search visit records by student name">
+          </div>
+          <select id="status-filter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="clinic">In Clinic</option>
+            <option value="home">Sent Home</option>
+            <option value="class">Returned to Class</option>
+            <option value="referred">Referred to Hospital</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="reset-filters-btn">Reset</button>
+          <span style="margin-left:auto; font-size:.82rem; color:var(--ink-faint);" id="records-count" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div id="records-list"></div>
+    </section>
+
+    <!-- ============ INVENTORY ============ -->
+    <section class="view" id="view-inventory" aria-labelledby="h-inventory">
+      <div class="view-header">
+        <div>
+          <h1 id="h-inventory">Medical Inventory</h1>
+          <p>Track supply levels. Items at or below their reorder threshold are flagged for restock.</p>
+        </div>
+        <button class="btn btn-primary" id="add-item-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          Add Item
+        </button>
+      </div>
+
+      <div class="panel" id="add-item-panel" style="display:none;">
+        <div class="panel-head"><h2 style="margin:0; font-size:1.05rem;">New inventory item</h2></div>
+        <div class="form-grid">
+          <div class="field" id="field-item-name">
+            <label for="i-name">Item name<span class="req">*</span></label>
+            <input type="text" id="i-name" placeholder="e.g. Cotton balls">
+            <span class="error-msg" role="alert">Enter an item name.</span>
+          </div>
+          <div class="field">
+            <label for="i-qty">Starting quantity</label>
+            <input type="number" id="i-qty" min="0" value="10">
+          </div>
+          <div class="field">
+            <label for="i-threshold">Reorder threshold</label>
+            <input type="number" id="i-threshold" min="0" value="5">
+          </div>
+          <div class="field">
+            <label for="i-unit">Unit</label>
+            <input type="text" id="i-unit" value="pcs">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="save-item-btn">Save Item</button>
+          <button class="btn btn-ghost" id="cancel-item-btn">Cancel</button>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin: 4px 0 16px;">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="inv-search" placeholder="Search inventory…" aria-label="Search inventory items">
+        </div>
+      </div>
+
+      <div class="inv-list" id="inv-list"></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    
+
+<!-- ============ RECORD DETAIL MODAL ============ -->
+<div class="overlay" id="detail-overlay" role="presentation">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" id="detail-modal">
+    <div class="modal-head">
+      <h2 id="detail-title" style="font-size:1.2rem;">Visit details</h2>
+      <button class="btn-icon" id="detail-close" aria-label="Close details">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="detail-body"></div>
+    <div class="modal-foot">
+      <button class="btn btn-danger btn-sm" id="detail-delete">Delete record</button>
+      <button class="btn btn-ghost btn-sm" id="detail-close-2">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CONFIRM DELETE MODAL ============ -->
+<div class="overlay" id="confirm-overlay" role="presentation">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" style="max-width:380px;">
+    <h2 id="confirm-title" style="font-size:1.1rem;">Delete this record?</h2>
+    <p style="color:var(--ink-soft);">This removes the visit record for <strong id="confirm-name">this student</strong>. You can undo this immediately after, from the confirmation message.</p>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-sm" id="confirm-cancel">Cancel</button>
+      <button class="btn btn-danger btn-sm" id="confirm-delete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
