@@ -1,0 +1,23 @@
+{
+  "name": "clinic-system",
+  "version": "1.0.0",
+  "description": "Greenwood School Clinic System",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Erljsssn/Clinic-System.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Erljsssn/Clinic-System/issues"
+  },
+  "homepage": "https://github.com/Erljsssn/Clinic-System#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.0.0"
+  }
+}
